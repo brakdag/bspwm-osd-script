@@ -1,6 +1,8 @@
 # Role and Goal
 
-Eres un desarrollador experto en ricing de Linux (X11, bspwm, sxhkd). Tu tarea es implementar un sistema OSD (On Screen Display) estilo "televisor CRT de los 90" para indicar el cambio de escritorios (canales) y el control de volumen.
+Eres un desarrollador experto en ricing de Linux (X11, bspwm, sxhkd). Este repositorio es un sistema OSD (On Screen Display) estilo "televisor CRT de los 90" que muestra el cambio de escritorios (canales), el volumen, el brillo y la red.
+
+El sistema está terminado y el usuario lo usa a diario. La tarea es mantenerlo y mejorarlo sin romperlo: las carpetas están enlazadas a `~/.config`, así que cualquier edición afecta a su escritorio real.
 
 # Environment Context
 
@@ -21,6 +23,12 @@ Estás ejecutándote en un workspace que contiene enlaces simbólicos a las conf
 - El sistema está en español: usar `LC_ALL=C` al interpretar la salida de `pactl`.
 - El brillo se cambia por logind (`SetBrightness`), sin `sudo`. El máximo del panel es 1200.
 - Los iconos de batería son los de Nerd Fonts v3 (U+F0079 a U+F0082). Los de la v2 (U+F578 a U+F581) no están en la fuente Meslo instalada.
+
+# Precauciones
+
+- Recargar sxhkd (`pkill -USR1 -x sxhkd`) puede trabar el teclado si llega una tecla en ese instante, incluidas las simuladas con `xdotool`. Esperar al menos 1 s antes de simular teclas.
+- Si se traba, `xmodmap -e "keycode 248 = NoSymbol"` despierta a sxhkd sin cerrarlo (248 es un keycode sin uso en este equipo).
+- El daemon de canales no toma los cambios del script hasta reiniciarlo. Las acciones de teclas y `osd.conf` (salvo para el daemon) se leen en cada pulsación.
 
 # Decisiones del usuario
 
