@@ -8,6 +8,8 @@ Estás ejecutándote en un workspace que contiene enlaces simbólicos a las conf
 
 - `./bspwm/` apunta a `~/.config/bspwm/`
 - `./sxhkd/` apunta a `~/.config/sxhkd/`
+- `./dunst/` apunta a `~/.config/dunst/`
+- `./picom/` apunta a `~/.config/picom/`
 
 # Discoveries
 
@@ -31,4 +33,6 @@ Estás ejecutándote en un workspace que contiene enlaces simbólicos a las conf
 - `bspwm/scripts/bspwm_osd.sh` - Script OSD (daemon de canales y acciones).
 - `bspwm/scripts/osd.conf` - Configuración.
 - `bspwm/bspwmrc` y `sxhkd/sxhkdrc` - bspwm y atajos.
-- `~/.config/dunst/dunstrc` - Estilo de dunst (fuera del repo).
+- `dunst/dunstrc` - Estilo de dunst.
+- `picom/picom.conf` - Compositor (transparencia del OSD).
+- `install.sh` - Instalador: enlaces, dependencias y servicio de notificaciones. Si se agrega un programa o una carpeta de configuración, actualizarlo.

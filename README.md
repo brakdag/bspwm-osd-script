@@ -31,35 +31,31 @@ El brillo se cambia a través de logind, que se lo permite al usuario de la sesi
 - `bspwm/scripts/osd.conf` - Saltos, límites, duración y rutas del hardware.
 - `bspwm/bspwmrc` - Configuración de bspwm.
 - `sxhkd/sxhkdrc` - Atajos de teclado.
-- `~/.config/dunst/dunstrc` - Estilo (fuera del repo).
+- `dunst/dunstrc` - Estilo del OSD y de las notificaciones.
+- `picom/picom.conf` - Compositor, necesario para la transparencia del OSD.
+- `install.sh` - Instalador.
 
 ## Instalación
 
 ```bash
-ln -s ~/tv_osd_workspace/bspwm ~/.config/bspwm
-ln -s ~/tv_osd_workspace/sxhkd ~/.config/sxhkd
+git clone git@github.com:brakdag/bspwm-osd-script.git ~/tv_osd_workspace
+cd ~/tv_osd_workspace
+./install.sh
 ```
 
-Agregar al final de `~/.config/dunst/dunstrc`:
+`install.sh` no usa `sudo` y se puede ejecutar varias veces:
 
-```ini
-[tv_osd]
-    appname = "tv-osd"
-    background = "#00000000"
-    format = "<span font_desc='MesloLGM Nerd Font Mono Bold 40'>%s</span>"
-```
+1. Avisa qué programas o fuentes faltan y muestra el comando `apt` para instalarlos.
+2. Enlaza `bspwm/`, `sxhkd/`, `dunst/` y `picom/` en `~/.config/`. Si ya existían, los renombra a `*.bak-FECHA`.
+3. Deja a dunst como único servicio de notificaciones y bloquea `xfce4-notifyd` si está instalado.
+4. Revisa el panel de brillo, la batería y el fondo de pantalla, y avisa qué ajustar en `osd.conf`.
 
-Si también está instalado `xfce4-notifyd`, dejar a dunst como único servicio de notificaciones:
-
-```bash
-mkdir -p ~/.local/share/dbus-1/services
-cp /usr/share/dbus-1/services/org.knopwob.dunst.service ~/.local/share/dbus-1/services/org.freedesktop.Notifications.service
-systemctl --user mask xfce4-notifyd.service
-```
+No mover ni borrar la carpeta del repo después de instalar: las configuraciones son enlaces a ella. Si se mueve, volver a ejecutar `./install.sh`.
 
 ## Solución de problemas
 
 - **Reiniciar el daemon de canales:** `pkill -f bspwm_osd.sh; ~/.config/bspwm/scripts/bspwm_osd.sh & disown`
-- **Recargar atajos:** `pkill -USR1 -x sxhkd`
+- **Recargar atajos:** `pkill -USR1 -x sxhkd` (sin tocar el teclado mientras tanto: una tecla en ese instante puede dejarlo trabado)
+- **Teclado trabado tras recargar atajos:** `xmodmap -e "keycode 248 = NoSymbol"` despierta a sxhkd. Sin teclado, reiniciar la sesión.
 - **Recargar dunst:** `dunstctl reload`
 - **Ver qué programa muestra las notificaciones:** `busctl --user status org.freedesktop.Notifications`
