@@ -7,7 +7,7 @@ ctrl + space
 
 # Abrir la terminal (kitty)
 ctrl + alt + t
-	kitty
+	alacritty
 # terminal emulator
 super + Return
 	urxvt
@@ -164,5 +164,5 @@ Print
     scrot -s "$HOME/Imágenes/%Y-%m-%d-%H%M%S_scrot.png"
 
 # Mostrar/Ocultar Kitty instantáneamente
-grave
-    ~/.config/bspwm/scripts/quake_kitty.sh
+#grave
+ #   ~/.config/bspwm/scripts/quake_kitty.sh

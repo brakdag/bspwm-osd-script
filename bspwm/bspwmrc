@@ -10,17 +10,18 @@ bspc config window_gap 0
 bspc config split_ratio 0.52
 bspc config borderless_monocle true
 bspc config gapless_monocle true
-
-bspc rule -a Gimp desktop='^8' state=floating follow=on
+bspc config ignore_ewmh_focus true
+bspc rule -a ':Guardar como' state=floating layer=above center=on rectangle=700x500+333+130
+bspc rule -a ':Abrir archivo' state=floating layer=above center=on rectangle=700x500+333+130
 bspc rule -a Chromium desktop='^2'
 bspc rule -a mplayer2 state=floating
 bspc rule -a Kupfer.py focus=on
 bspc rule -a Screenkey manage=off
 # Regla para la ventana Quake (oculta al inicio)
-bspc rule -a "kitty:quake_kitty" state=floating sticky=on border=off hidden=on
+#bspc rule -a "kitty:quake_kitty" state=floating sticky=on border=off hidden=on
 
 # Iniciar kitty en segundo plano al arrancar
-kitty -1 --class "quake_kitty" zsh &
+#kitty -1 --class "quake_kitty" zsh &
 
 # Fondo de pantalla
 feh --no-fehbg --bg-scale '/usr/share/backgrounds/macos-catalina-mountains-island-morning-stock-5k-1920x1080-4015.jpg' &
@@ -30,3 +31,4 @@ feh --no-fehbg --bg-scale '/usr/share/backgrounds/macos-catalina-mountains-islan
 
 # Iniciar compositor de ventanas
 picom --config ~/.config/picom/picom.conf &
+bspc rule -a Gimp state=floating follow=on
