@@ -10,7 +10,7 @@ ctrl + alt + t
 	alacritty
 # terminal emulator
 super + Return
-	urxvt
+	alacritty
 # Moverse al escritorio siguiente
 ctrl + alt + Right
 	bspc desktop -f next.local
