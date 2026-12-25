@@ -17,18 +17,13 @@ bspc rule -a Chromium desktop='^2'
 bspc rule -a mplayer2 state=floating
 bspc rule -a Kupfer.py focus=on
 bspc rule -a Screenkey manage=off
-# Regla para la ventana Quake (oculta al inicio)
-#bspc rule -a "kitty:quake_kitty" state=floating sticky=on border=off hidden=on
-
-# Iniciar kitty en segundo plano al arrancar
-#kitty -1 --class "quake_kitty" zsh &
+bspc rule -a Gimp state=floating follow=on
 
 # Fondo de pantalla
 feh --no-fehbg --bg-scale '/usr/share/backgrounds/macos-catalina-mountains-island-morning-stock-5k-1920x1080-4015.jpg' &
 
-# Iniciar script OSD
+# Iniciar script OSD (se asegura solo de no duplicarse)
 ~/.config/bspwm/scripts/bspwm_osd.sh &
 
 # Iniciar compositor de ventanas
-picom --config ~/.config/picom/picom.conf &
-bspc rule -a Gimp state=floating follow=on
+pgrep -x picom >/dev/null || picom --config ~/.config/picom/picom.conf &
